@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Charcoal Dark Theme */
+    --background: 0 0% 8%;
+    --background-secondary: 0 0% 11%;
+    --background-elevated: 0 0% 14%;
+    --foreground: 45 20% 95%;
+    
+    /* Card & Surfaces */
+    --card: 0 0% 10%;
+    --card-foreground: 45 20% 95%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 45 20% 95%;
+    
+    /* Muted Gold Accent */
+    --primary: 45 75% 47%;
+    --primary-foreground: 0 0% 8%;
+    
+    /* Secondary - Lighter Charcoal */
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 45 20% 90%;
+    
+    /* Muted Tones */
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 55%;
+    
+    /* Gold Accent */
+    --accent: 45 75% 47%;
+    --accent-foreground: 0 0% 8%;
+    
+    /* Emergency Red */
+    --destructive: 0 72% 41%;
+    --destructive-foreground: 45 20% 95%;
+    
+    /* Borders & Inputs */
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 45 75% 47%;
+    
+    --radius: 0.5rem;
+    
+    /* Custom Tokens */
+    --gold: 45 75% 47%;
+    --gold-muted: 45 50% 35%;
+    --charcoal-deep: 0 0% 8%;
+    --charcoal: 0 0% 11%;
+    --charcoal-light: 0 0% 14%;
+    --off-white: 45 20% 95%;
+    --soft-gray: 0 0% 55%;
+    
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(45 75% 47%), hsl(40 60% 35%));
+    --gradient-charcoal: linear-gradient(180deg, hsl(0 0% 8%), hsl(0 0% 11%));
+    --gradient-hero: linear-gradient(180deg, transparent 0%, hsl(0 0% 8% / 0.3) 50%, hsl(0 0% 8%) 100%);
+    
+    /* Shadows */
+    --shadow-gold: 0 0 60px hsl(45 75% 47% / 0.3);
+    --shadow-elevated: 0 25px 50px -12px hsl(0 0% 0% / 0.5);
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 45 20% 95%;
+    --sidebar-primary: 45 75% 47%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 0 0% 14%;
+    --sidebar-accent-foreground: 45 20% 95%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 45 75% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    @apply font-medium tracking-tight;
+  }
+}
+
+@layer components {
+  /* Gold Divider */
+  .gold-divider {
+    @apply h-px w-24 mx-auto;
+    background: linear-gradient(90deg, transparent, hsl(var(--gold)), transparent);
+  }
+  
+  .gold-divider-left {
+    @apply h-px w-24;
+    background: linear-gradient(90deg, hsl(var(--gold)), transparent);
+  }
+  
+  /* Premium Button Styles */
+  .btn-premium {
+    @apply relative overflow-hidden px-8 py-4 font-medium tracking-wider uppercase text-sm;
+    @apply border border-primary/50 text-primary bg-transparent;
+    @apply transition-all duration-500 ease-out;
+  }
+  
+  .btn-premium::before {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.2), transparent);
+    transition: transform 0.6s ease-out;
+  }
+  
+  .btn-premium:hover::before {
+    @apply translate-x-full;
+  }
+  
+  .btn-premium:hover {
+    @apply bg-primary/10 border-primary;
+    box-shadow: 0 0 30px hsl(var(--gold) / 0.2);
+  }
+  
+  /* Solid Gold Button */
+  .btn-gold {
+    @apply px-8 py-4 font-medium tracking-wider uppercase text-sm;
+    @apply bg-primary text-primary-foreground;
+    @apply transition-all duration-300;
+  }
+  
+  .btn-gold:hover {
+    @apply bg-primary/90;
+    box-shadow: var(--shadow-gold);
+  }
+  
+  /* Section Styles */
+  .section-padding {
+    @apply py-24 md:py-32 px-6 md:px-12 lg:px-24;
+  }
+  
+  .section-heading {
+    @apply text-4xl md:text-5xl lg:text-6xl text-foreground mb-6;
+  }
+  
+  .section-subheading {
+    @apply text-lg md:text-xl text-muted-foreground font-light max-w-2xl;
+  }
+  
+  /* Card Styles */
+  .card-premium {
+    @apply bg-card/50 backdrop-blur-sm border border-border/50;
+    @apply transition-all duration-500;
+  }
+  
+  .card-premium:hover {
+    @apply border-primary/30 bg-card;
+    box-shadow: 0 0 40px hsl(var(--gold) / 0.1);
+  }
+  
+  /* Text Gradient */
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--gold)), hsl(40 60% 55%));
+  }
+  
+  /* Glow Effects */
+  .glow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+  
+  /* Navbar Styles */
+  .navbar-glass {
+    @apply backdrop-blur-md bg-background/80 border-b border-border/50;
+  }
+  
+  .navbar-solid {
+    @apply bg-background border-b border-border;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--charcoal-deep));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--gold-muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--gold));
+}
+
+/* Selection */
+::selection {
+  background: hsl(var(--gold) / 0.3);
+  color: hsl(var(--foreground));
+}
+@keyframes gradientShift {
+  0% { background-position: 0% }
+  100% { background-position: 200% }
+}
+
+.animate-gradient {
+  background-size: 200% auto;
+  animation: gradientShift 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% }
+  100% { background-position: 200% }
+}
+
+.animate-gradient {
+  background-size: 200% auto;
+  animation: gradientShift 6s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+
+.luxury-ease {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
